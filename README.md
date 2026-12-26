@@ -1,6 +1,24 @@
-# Full Stack open CI/CD
+# Full Stack Open CI/CD — Pokedex
 
-This repository is used for the CI/CD module of the Full Stack Open course
+This repository contains the Pokedex application for the **Full Stack Open CI/CD** module (Part 11). It demonstrates a complete continuous integration and continuous deployment pipeline using GitHub Actions, ESLint, Jest, Playwright, and Render.
+
+## Live Demo
+
+🚀 **[https://cicd-fsopen.onrender.com](https://cicd-fsopen.onrender.com)**
+
+## Features & CI/CD Pipeline
+
+- **Linting:** ESLint (flat config) for frontend, backend, and test files
+- **Unit Testing:** Jest & React Testing Library
+- **End-to-End Testing:** Playwright (Chromium, Firefox, WebKit)
+- **Automated Deployment:** GitHub Actions triggers a Render deploy hook on passing builds
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- npm
 
 ## Commands
 
