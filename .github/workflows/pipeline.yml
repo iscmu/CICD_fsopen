@@ -20,6 +20,6 @@ jobs:
       - name: Test jest      
         run: npm test
       - name: Test playwright
-        run: npm test:e2e
+        run: npm run test:e2e
       - name: Build       
         run: npm run build
