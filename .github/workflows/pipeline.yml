@@ -17,7 +17,9 @@ jobs:
         run: npm install      
       - name: Check style        
         run: npm run eslint --fix
-      - name: Test       
+      - name: Test jest      
         run: npm test
+      - name: Test playwright
+        run: npm test:e2e
       - name: Build       
         run: npm run build

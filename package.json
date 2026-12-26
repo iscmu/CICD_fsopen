@@ -10,7 +10,8 @@
     "eslint": "eslint './**/*.{js,jsx}'",
     "build": "webpack --mode production",
     "a": "git add .; git commit -m \"gh actions\"; git push -u origin main",
-    "pw_test" : "playwright test; playwright show-report"
+    "pw_test" : "playwright test; playwright show-report",
+    "test:e2e" : "playwright test --project=chromium"
   },
   "repository": {
     "type": "git",
