@@ -13,7 +13,6 @@ const start = async () => {
 
 start()
 
-app.get('/health', () => {
-  throw('error...  ')
-  // res.send('ok')
+app.get('/health', (req, res) => {
+  res.send('ok')
 })
