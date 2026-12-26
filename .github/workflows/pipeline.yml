@@ -9,30 +9,33 @@ on:
         types: [opened, synchronize]
 
 jobs:
-  simple_deployment_pipeline:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - name: Install dependencies        
-        run: npm install      
-      - name: Check style        
-        run: npm run eslint --fix
-      - name: Run npm test      
-        run: npm test
-      - name: Run npm build       
-        run: npm run build
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
-      - name: Run Playwright tests
-        run: npm run test:e2e
-      - name: Trigger deployment 
-        if: ${{ github.event_name == 'push' }}
-        run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
-      - name: Bump version and push tag
-        if: ${{ github.event_name == 'push' }}
-        uses: anothrNick/github-tag-action@1.75.0
-        env:
-            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    simple_deployment_pipeline:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: '24'
+            - name: Install dependencies
+              run: npm install
+            - name: Check style
+              run: npm run eslint --fix
+            - name: Run npm test
+              run: npm test
+            - name: Run npm build
+              run: npm run build
+            - name: Install Playwright Browsers
+              run: npx playwright install --with-deps
+            - name: Run Playwright tests
+              run: npm run test:e2e
+            - name: Trigger deployment
+              if: ${{ github.event_name == 'push' }}
+              run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
+    tag_release:
+        needs: [simple_deployment_pipeline]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Bump version and push tag
+              uses: anothrNick/github-tag-action@1.75.0
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
