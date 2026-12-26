@@ -26,4 +26,4 @@ jobs:
       - name: Run Playwright tests
         run: npm run test:e2e
       - name: Trigger deployment
-        run: curl -f "${{ vars.RENDER_DEPLOY_HOOK }}"
+        run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
