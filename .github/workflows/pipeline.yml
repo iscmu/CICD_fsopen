@@ -9,7 +9,7 @@ on:
         types: [opened, synchronize]
 
 jobs:
-    simple_deployment_pipeline:
+    build_and_test:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v6
@@ -28,11 +28,15 @@ jobs:
             #   run: npx playwright install --with-deps
             # - name: Run Playwright tests
             #   run: npm run test:e2e
-            # - name: Trigger deployment
-            #   if: ${{ github.event_name == 'push' }}
-            #   run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Trigger deployment
+              if: ${{ github.event_name == 'push' }}
+              run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
+            #   run: curl -f ""
     tag_release:
-        needs: [simple_deployment_pipeline]
+        needs: [deploy]
         runs-on: ubuntu-latest
         if: ${{ github.event_name == 'push' && !contains(toJson(github.event.commits.*.message), '#test') }}        
         steps:
@@ -41,11 +45,19 @@ jobs:
               uses: anothrNick/github-tag-action@1.75.0
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    discord_webhook:
-        needs: [simple_deployment_pipeline]
+    notify_success:
+        needs: [deploy]
         runs-on: ubuntu-latest
         steps:
             - uses: sarisia/actions-status-discord@v1
-              if: always() # make sure failure is reported
+              if: ${{ success() }}
+              with:
+                    webhook: ${{ secrets.DISCORD_WEBHOOK }}
+    notify_failure:
+        needs: [deploy]
+        runs-on: ubuntu-latest
+        steps:
+            - uses: sarisia/actions-status-discord@v1
+              if: ${{ failure() }}
               with:
                     webhook: ${{ secrets.DISCORD_WEBHOOK }}
