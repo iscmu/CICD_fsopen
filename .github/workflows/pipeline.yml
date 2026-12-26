@@ -10,7 +10,6 @@ on:
 
 jobs:
   simple_deployment_pipeline:
-    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -29,5 +28,6 @@ jobs:
         run: npx playwright install --with-deps
       - name: Run Playwright tests
         run: npm run test:e2e
+        if: ${{ github.event_name == 'push' }}
       - name: Trigger deployment 
         run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
