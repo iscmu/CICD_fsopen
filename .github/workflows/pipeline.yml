@@ -35,7 +35,7 @@ jobs:
         steps:
             - name: Trigger deployment
               run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"
-            #   run: curl -f ""
+            #   run: curl -f "" # For testing failure
     tag_release:
         needs: [deploy]
         runs-on: ubuntu-latest
