@@ -14,5 +14,6 @@ const start = async () => {
 start()
 
 app.get('/health', (req, res) => {
+  if (true) throw('error...  ')
   res.send('ok')
 })
