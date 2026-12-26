@@ -51,14 +51,37 @@ jobs:
         runs-on: ubuntu-latest
         if: ${{ github.event_name == 'push' && success() }}
         steps:
-            - uses: sarisia/actions-status-discord@v1
+            - name: Notify Discord
+              uses: sarisia/actions-status-discord@v1
               with:
-                    webhook: ${{ secrets.DISCORD_WEBHOOK }}
+                webhook: ${{ secrets.DISCORD_WEBHOOK }}
+                nodetail: true
+                title: "✅ Deployment Successful!"
+                description: |
+                    **Deployment Details**
+                    **Commit:** ${{ github.sha }}
+                    **Message:** ${{ github.event.head_commit.message }}
+                    **Author:** ${{ github.event.head_commit.author.name }}
+                color: 0x00ff00
     notify_failure:
         needs: [deploy]
         runs-on: ubuntu-latest
         if: ${{ failure() }}
         steps:
-            - uses: sarisia/actions-status-discord@v1
+            - name: Notify Discord
+              uses: sarisia/actions-status-discord@v1
               with:
-                    webhook: ${{ secrets.DISCORD_WEBHOOK }}
+                webhook: ${{ secrets.DISCORD_WEBHOOK }}
+                nodetail: true
+                title: "❌ Build Failed! The pipeline encountered an error"
+                description: |
+                    **Failure Details**
+                    **Repository:** ${{ github.repository }}
+                    **Branch:** ${{ github.ref_name }}
+                    **Commit:** ${{ github.sha }}
+                    **Message:** ${{ github.event.head_commit.message }}
+                    **Author:** ${{ github.event.head_commit.author.name }}
+                    **Workflow:** ${{ github.workflow }}
+                    **Job:** ${{ join(needs.*.result, ', ') }}
+                    [View Workflow Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+                color: 0xff91a4
